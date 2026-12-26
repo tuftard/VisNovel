@@ -1,0 +1,6 @@
+   *.exe
+   test.cpp
+   anime_backup*.cpp
+   anime_mybackup.cpp
+   anime2.cpp
+*.o

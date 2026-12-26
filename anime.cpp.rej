@@ -1,0 +1,10 @@
+diff a/anime.cpp b/anime.cpp	(rejected hunks)
+@@ -23,7 +23,7 @@ AimGame.cpp RhythmTrack.cpp common.cpp Rhythmmapeditor.cpp -I"C:\SFML\include" -
+ #include "Common.h"
+ #include "Minigame.h"
+ #include "AimGame.h"
+-#include "ShiroIDE.h"
++#include "ShiroIDEtmpl.h"
+ #include "RhythmTrack.h"
+ #include "soraeditor.h"
+ #include "AsciiCity.h"

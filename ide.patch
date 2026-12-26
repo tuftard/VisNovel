@@ -1,0 +1,54 @@
+diff --git a/anime.cpp b/anime.cpp
+index 917c1c6..0757518 100644
+--- a/anime.cpp
++++ b/anime.cpp
+@@ -1,5 +1,5 @@
+ // I love you, but I don't know how to say it in code.
+-/*g++ anime.cpp soraeditor.cpp ShiroTerminal.cpp AsciiCity.cpp HtmlShooterScreen.cpp GradeScene.cpp ResultsScreen.cpp PledgeScreen.cpp
++/*g++ anime.cpp soraeditor.cpp ShiroIDEtmpl.cpp AsciiCity.cpp HtmlShooterScreen.cpp GradeScene.cpp ResultsScreen.cpp PledgeScreen.cpp
+ AimGame.cpp RhythmTrack.cpp common.cpp Rhythmmapeditor.cpp -I"C:\SFML\include" -L"C:\SFML\lib" -lsfml-graphics -lsfml-window -lsfml-system -o anime.exe*/
+ //  git restore anime.cpp   (undo uncommitted edits)
+ #include <iostream>
+@@ -23,7 +23,7 @@ AimGame.cpp RhythmTrack.cpp common.cpp Rhythmmapeditor.cpp -I"C:\SFML\include" -
+ #include "Common.h"
+ #include "Minigame.h"
+ #include "AimGame.h"
+-#include "ShiroIDE.h"
++#include "ShiroIDEtmpl.h"
+ #include "RhythmTrack.h"
+ #include "soraeditor.h"
+ #include "AsciiCity.h"
+@@ -1211,7 +1211,7 @@ int main()
+         cout << "FAILED TO LOAD FiraCode-Vf.ttf\n";
+     }
+ 
+-    ShiroTerminal terminal(editorFont, font);
++    ShiroIDE terminal(editorFont, font);
+ 
+     // =========================================================
+     // SORA EDITOR (lives in soraeditor.h / soraeditor.cpp)
+@@ -1876,10 +1876,22 @@ int main()
+                 continue;
+ 
+             // =================================================
+-            // SHIRO TERMINAL (returns true when BUILD pressed)
++            // SHIRO IDE (returns an Action)
+             // =================================================
+ 
+-            if (shiroBattle && terminal.handleEvent(*event))
++            ShiroIDE::Action ideAction = ShiroIDE::Action::None;
++
++            if (shiroBattle)
++                ideAction = terminal.handleEvent(*event);
++
++            if (ideAction == ShiroIDE::Action::OpenTutorial)
++            {
++                cout << "TUTORIAL REQUESTED\n"; // open your tutorial screen here
++            }
++
++            // ContinueFight needs no code: the IDE already cleared and unfocused
++
++            if (ideAction == ShiroIDE::Action::Build)
+             {
+                 stats.builds.push_back(terminal.applied());
+                 attackBulletCount = terminal.applied().bullets;
